@@ -1,0 +1,1 @@
+This image shows 30 seconds of wrist accelerometer signals from a wearable device worn on the wrist (x, y and z acceleration in g, one panel per axis). Describe what the wearer is doing in one short phrase: the activity and its context.

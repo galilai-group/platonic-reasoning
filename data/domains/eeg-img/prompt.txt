@@ -1,0 +1,1 @@
+This image shows a 30-second page of a sleep EEG recording (six channels: F3-M2, F4-M1, C3-M2, C4-M1, O1-M2, O2-M1). Score this epoch as a sleep technologist would: write the sleep stage and any scored events, as short statements.

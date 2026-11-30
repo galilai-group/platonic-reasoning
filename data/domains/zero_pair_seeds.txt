@@ -1,0 +1,12 @@
+# The zero-pair seed of each domain: of prh.pairfree.SEEDS[:3], the one with the best unpaired objective. Used when
+# runs/domains/<domain>/zp_seed.txt (written by the levels launchers) is absent.
+coco-karpathy-gl7 576165995
+remote_sensing 2197670066
+audiocaps 2197670066
+cxr 734796314
+eeg 734796314
+wearable 2197670066
+physics 2197670066
+lungsound 576165995
+bioacoustics 576165995
+insectfrog 2197670066

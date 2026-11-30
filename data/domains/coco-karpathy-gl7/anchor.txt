@@ -1,0 +1,1 @@
+dinov2-g+avg,dinov3-l+avg,dinov3-7b+avg

@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this code or its models, please cite the paper below."
+title: "Platonic Reasoning: Open-World Multimodal Reasoning Without Training on Paired Data"
+type: software
+authors:
+  - family-names: Balestriero
+    given-names: Randall
+  - family-names: LeCun
+    given-names: Yann
+repository-code: "https://github.com/galilai-group/platonic-reasoning"
+license: MIT
+version: 0.1.0
+preferred-citation:
+  type: article
+  title: "Platonic Reasoning: Open-World Multimodal Reasoning Without Training on Paired Data"
+  authors:
+    - family-names: Balestriero
+      given-names: Randall
+    - family-names: LeCun
+      given-names: Yann
+  year: 2026
+  journal: "arXiv preprint"
+  notes: "arXiv identifier to be announced"

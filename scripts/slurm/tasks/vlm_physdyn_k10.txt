@@ -1,0 +1,7 @@
+# VLM fine-tuning grid on physdyn-oqa, 10 pairs (scripts/slurm/pack.sh)
+venv-peft|10 20 --lr 1e-4 --tag v1lr1e-4 --eval-every 1 --domain physdyn-oqa --model qwen3.8-27b --no-test
+venv-peft|10 40 --vision --lr 1e-4 --tag v2lr1e-4 --eval-every 2 --domain physdyn-oqa --model qwen3.8-27b --no-test
+venv-peft|10 40 --vision --lr 3e-4 --tag v2lr3e-4 --eval-every 2 --domain physdyn-oqa --model qwen3.8-27b --no-test
+venv-llm|10 20 --lr 1e-4 --tag v1lr1e-4 --eval-every 1 --domain physdyn-oqa --model gemma-4-31b --no-test
+venv-llm|10 40 --vision --lr 1e-4 --tag v2lr1e-4 --eval-every 2 --domain physdyn-oqa --model gemma-4-31b --no-test
+venv-llm|10 40 --vision --lr 3e-4 --tag v2lr3e-4 --eval-every 2 --domain physdyn-oqa --model gemma-4-31b --no-test

@@ -1,0 +1,1 @@
+facebook/dinov3-vitl16-pretrain-sat493m

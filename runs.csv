@@ -1,0 +1,84 @@
+name,views,seed,recipe
+bad-s0,bad: spans of one caption,0,python train.py --modality text --cache-dir runs
+bad-s1,bad: spans of one caption,1,python train.py --modality text --seed 1 --cache-dir runs
+bad-s2,bad: spans of one caption,2,python train.py --modality text --seed 2 --cache-dir runs
+oracle-paper-s0,oracle: other captions of the photo,0,python train.py --modality text --good-views --cache-dir runs
+oracle-paper-s1,oracle: other captions of the photo,1,python train.py --modality text --good-views --seed 1 --cache-dir runs
+oracle-paper-s2,oracle: other captions of the photo,2,python train.py --modality text --good-views --seed 2 --cache-dir runs
+oracle-s0,oracle: other captions of the photo (lists),0,python train.py --modality text --good-views --data lists:runs/lists/oracle.pt --epoch-size 29000 --cache-dir runs
+nopair-s0,neighbours (no pair),0,python train.py --modality text --good-views --data lists:runs/lists/knn-bad0-0-4.pt --epoch-size 29000 --cache-dir runs
+cert32val-s0,certified neighbours (val pairs),0,python train.py --modality text --good-views --data lists:runs/lists/knn-bad0-32-4-val.pt --epoch-size 29000 --cache-dir runs
+cert32-s0,certified neighbours,0,python train.py --modality text --good-views --data lists:runs/lists/knn-bad0-32-4-train1000.pt --epoch-size 29000 --cache-dir runs
+cert32-round2-s0,certified neighbours round 2 (parent certified on the reward pairs),0,python train.py --modality text --good-views --data lists:runs/lists/knn-r1cert32-32-4-train1000.pt --epoch-size 29000 --cache-dir runs
+cert32-K16-s0,certified neighbours K=16,0,python train.py --modality text --good-views --data lists:runs/lists/knn-bad0-32-16-train1000.pt --epoch-size 29000 --cache-dir runs
+cert64-s0,certified neighbours r=64,0,python train.py --modality text --good-views --data lists:runs/lists/knn-bad0-64-4-train1000.pt --epoch-size 29000 --cache-dir runs
+ceiling-good0nn-s0,certified neighbours of the oracle JEPA,0,python train.py --modality text --good-views --data lists:runs/lists/knn-good0-32-4-train1000.pt --epoch-size 29000 --cache-dir runs
+para-s0,LLM: paraphrase,0,python train.py --modality text --good-views --data lists:runs/lists/gen-para.pt --epoch-size 29000 --cache-dir runs
+literal-s0,LLM: literal,0,python train.py --modality text --good-views --data lists:runs/lists/gen-literal.pt --epoch-size 29000 --cache-dir runs
+other-s0,LLM: another observer,0,python train.py --modality text --good-views --data lists:runs/lists/gen-other.pt --epoch-size 29000 --cache-dir runs
+imagine-s0,LLM: imagine the photo,0,python train.py --modality text --good-views --data lists:runs/lists/gen-imagine.pt --epoch-size 29000 --cache-dir runs
+imagine-s1,LLM: imagine the photo,1,python train.py --modality text --good-views --data lists:runs/lists/gen-imagine.pt --epoch-size 29000 --seed 1 --cache-dir runs
+imagine-s2,LLM: imagine the photo,2,python train.py --modality text --good-views --data lists:runs/lists/gen-imagine.pt --epoch-size 29000 --seed 2 --cache-dir runs
+knn-imagine-s0,certified neighbours of the imagine JEPA,0,python train.py --modality text --good-views --data lists:runs/lists/knn-imagine0-32-4-train1000.pt --epoch-size 29000 --cache-dir runs
+imagine-detail-s0,LLM: imagine-detail,0,python train.py --modality text --good-views --data lists:runs/lists/gen-imagine-detail.pt --epoch-size 29000 --cache-dir runs
+imagine-scene-s0,LLM: imagine-scene,0,python train.py --modality text --good-views --data lists:runs/lists/gen-imagine-scene.pt --epoch-size 29000 --cache-dir runs
+imagine-viewer-s0,LLM: imagine-viewer,0,python train.py --modality text --good-views --data lists:runs/lists/gen-imagine-viewer.pt --epoch-size 29000 --cache-dir runs
+solo-imagine-s0,control: same texts as imagine with bad views,0,python train.py --modality text --data lists:runs/lists/solo-gen-imagine.pt --epoch-size 29000 --cache-dir runs
+imagine-detail-s1,LLM: imagine-detail,1,python train.py --modality text --good-views --data lists:runs/lists/gen-imagine-detail.pt --epoch-size 29000 --seed 1 --cache-dir runs
+imagine-detail-s2,LLM: imagine-detail,2,python train.py --modality text --good-views --data lists:runs/lists/gen-imagine-detail.pt --epoch-size 29000 --seed 2 --cache-dir runs
+imagine-detail-b-clip-s0,LLM: imagine-detail (other generation seed; clip),0,python train.py --modality text --good-views --data lists:runs/lists/gen-imagine-detail-b.pt --epoch-size 29000 --clip 1.0 --cache-dir runs
+imagine-varied-clip-s0,LLM: imagine-varied (clip),0,python train.py --modality text --good-views --data lists:runs/lists/gen-imagine-varied.pt --epoch-size 29000 --clip 1.0 --cache-dir runs
+clip-bad-s0,clip: bad,0,python train.py --modality text --clip 1.0 --cache-dir runs
+clip-bad-s1,clip: bad,1,python train.py --modality text --clip 1.0 --seed 1 --cache-dir runs
+clip-bad-s2,clip: bad,2,python train.py --modality text --clip 1.0 --seed 2 --cache-dir runs
+clip-gen-imagine-detail-s0,clip: imagine-detail,0,python train.py --modality text --good-views --data lists:runs/lists/gen-imagine-detail.pt --epoch-size 29000 --clip 1.0 --cache-dir runs
+clip-gen-imagine-detail-s1,clip: imagine-detail,1,python train.py --modality text --good-views --data lists:runs/lists/gen-imagine-detail.pt --epoch-size 29000 --clip 1.0 --seed 1 --cache-dir runs
+clip-gen-imagine-s0,clip: imagine,0,python train.py --modality text --good-views --data lists:runs/lists/gen-imagine.pt --epoch-size 29000 --clip 1.0 --cache-dir runs
+clip-gen-imagine-s1,clip: imagine,1,python train.py --modality text --good-views --data lists:runs/lists/gen-imagine.pt --epoch-size 29000 --clip 1.0 --seed 1 --cache-dir runs
+clip-oracle-s2,clip: oracle,2,python train.py --modality text --good-views --clip 1.0 --seed 2 --cache-dir runs
+imagine-detail-b-noclip-s0,LLM: imagine-detail (other generation seed; no clip),0,python train.py --modality text --good-views --data lists:runs/lists/gen-imagine-detail-b.pt --epoch-size 29000 --cache-dir runs
+imagine-varied-noclip-s0,LLM: imagine-varied (no clip),0,python train.py --modality text --good-views --data lists:runs/lists/gen-imagine-varied.pt --epoch-size 29000 --cache-dir runs
+clip-oracle-s0,clip: oracle,0,python train.py --modality text --good-views --clip 1.0 --cache-dir runs
+clip-oracle-s1,clip: oracle,1,python train.py --modality text --good-views --clip 1.0 --seed 1 --cache-dir runs
+clip-gen-imagine-s2,clip: imagine,2,python train.py --modality text --good-views --data lists:runs/lists/gen-imagine.pt --epoch-size 29000 --clip 1.0 --seed 2 --cache-dir runs
+clip-gen-imagine-detail-s2,clip: imagine-detail,2,python train.py --modality text --good-views --data lists:runs/lists/gen-imagine-detail.pt --epoch-size 29000 --clip 1.0 --seed 2 --cache-dir runs
+other-s1,LLM: another observer,1,python train.py --modality text --good-views --data lists:runs/lists/gen-other.pt --epoch-size 29000 --seed 1 --cache-dir runs
+other-s2,LLM: another observer,2,python train.py --modality text --good-views --data lists:runs/lists/gen-other.pt --epoch-size 29000 --seed 2 --cache-dir runs
+knn-imagine-s1,certified neighbours of the imagine JEPA,1,python train.py --modality text --good-views --data lists:runs/lists/knn-imagine0-32-4-train1000.pt --epoch-size 29000 --seed 1 --cache-dir runs
+knn-imagine-s2,certified neighbours of the imagine JEPA,2,python train.py --modality text --good-views --data lists:runs/lists/knn-imagine0-32-4-train1000.pt --epoch-size 29000 --seed 2 --cache-dir runs
+stable-bad-s0,stable: bad,0,python train.py --modality text --lr 1e-4 --clip 1.0 --cache-dir runs
+stable-bad-s1,stable: bad,1,python train.py --modality text --lr 1e-4 --clip 1.0 --seed 1 --cache-dir runs
+stable-bad-s2,stable: bad,2,python train.py --modality text --lr 1e-4 --clip 1.0 --seed 2 --cache-dir runs
+stable-gen-imagine-detail-s0,stable: imagine-detail,0,python train.py --modality text --good-views --data lists:runs/lists/gen-imagine-detail.pt --epoch-size 29000 --lr 1e-4 --clip 1.0 --cache-dir runs
+stable-gen-imagine-detail-s1,stable: imagine-detail,1,python train.py --modality text --good-views --data lists:runs/lists/gen-imagine-detail.pt --epoch-size 29000 --lr 1e-4 --clip 1.0 --seed 1 --cache-dir runs
+stable-gen-imagine-detail-s2,stable: imagine-detail,2,python train.py --modality text --good-views --data lists:runs/lists/gen-imagine-detail.pt --epoch-size 29000 --lr 1e-4 --clip 1.0 --seed 2 --cache-dir runs
+stable-gen-imagine-s0,stable: imagine,0,python train.py --modality text --good-views --data lists:runs/lists/gen-imagine.pt --epoch-size 29000 --lr 1e-4 --clip 1.0 --cache-dir runs
+stable-gen-imagine-s1,stable: imagine,1,python train.py --modality text --good-views --data lists:runs/lists/gen-imagine.pt --epoch-size 29000 --lr 1e-4 --clip 1.0 --seed 1 --cache-dir runs
+stable-gen-imagine-s2,stable: imagine,2,python train.py --modality text --good-views --data lists:runs/lists/gen-imagine.pt --epoch-size 29000 --lr 1e-4 --clip 1.0 --seed 2 --cache-dir runs
+stable-oracle-s0,stable: oracle,0,python train.py --modality text --good-views --lr 1e-4 --clip 1.0 --cache-dir runs
+stable-oracle-s1,stable: oracle,1,python train.py --modality text --good-views --lr 1e-4 --clip 1.0 --seed 1 --cache-dir runs
+stable-oracle-s2,stable: oracle,2,python train.py --modality text --good-views --lr 1e-4 --clip 1.0 --seed 2 --cache-dir runs
+wiki1m-bad-s0,Wikipedia 1M: sentence alone (bad views),0,python train.py --modality text --data lists:runs/lists/plain-wiki-1000000.pt --epochs 10 --epoch-size 1000000 --lr 1e-4 --clip 1.0 --val-every 2 --cache-dir runs
+wiki1m-imagine-s0,Wikipedia 1M: LLM imagines a photograph,0,python train.py --modality text --good-views --data lists:runs/lists/gen-wiki-imagine-wiki-1000000.pt --epochs 10 --epoch-size 1000000 --lr 1e-4 --clip 1.0 --val-every 2 --cache-dir runs
+wiki1m-caption-s0,Wikipedia 1M: LLM writes a photo caption,0,python train.py --modality text --good-views --data lists:runs/lists/gen-wiki-caption-wiki-1000000.pt --epochs 10 --epoch-size 1000000 --lr 1e-4 --clip 1.0 --val-every 2 --cache-dir runs
+wiki1m-para-s0,Wikipedia 1M: LLM paraphrase,0,python train.py --modality text --good-views --data lists:runs/lists/gen-para-wiki-1000000.pt --epochs 10 --epoch-size 1000000 --lr 1e-4 --clip 1.0 --val-every 2 --cache-dir runs
+wiki10m-b-bad,Wikipedia 10M BERT-B: sentence alone (bad views),0,scripts/slurm/wiki10m_launch.sh baselines (register epoch 29)
+wiki10m-b-ntp,"Wikipedia 10M BERT-B: next-token prediction, same sentences",0,scripts/slurm/wiki10m_launch.sh baselines (register epoch 29)
+wiki10m-b-imagine2,Wikipedia 10M BERT-B: two imagined photographs per sentence (Platonic views),0,scripts/slurm/wiki10m_launch.sh imagine2 (register epoch 29)
+wiki10m-l-pre,Wikipedia 10M BERT-L from masked-LM BERT: two imagined photographs per sentence,0,scripts/slurm/wiki10m_launch.sh pretrained large 3e-5 (register epoch 29)
+dec-photo-q3B,photo decoder: Qwen2.5-3B on Flickr30k+COCO captions through wiki10m-b-imagine2,0,scripts/slurm/photo_decoders.sh (epoch 1)
+dec-photo-q7B,photo decoder: Qwen2.5-7B on Flickr30k+COCO captions through wiki10m-b-imagine2,0,scripts/slurm/photo_decoders.sh (epoch 1)
+dec-photo-q7B-bertl,photo decoder: Qwen2.5-7B on Flickr30k+COCO captions through wiki10m-l-pre,0,scripts/slurm/photo_decoders.sh (epoch 1)
+jepa-remote_sensing,"domain Platonic JEPA: BERT-S on the PVS pick of remote_sensing (pvs-imagine, 4 samples per text)",0,scripts/slurm/pvs_scale.sh train remote_sensing pvs-imagine 4 (register epoch 29)
+jepa-audiocaps,"domain Platonic JEPA: BERT-S on the PVS pick of audiocaps (pvs-caption, 4 samples per text)",0,scripts/slurm/pvs_scale.sh train audiocaps pvs-caption 4 (register epoch 29)
+jepa-cxr,"domain Platonic JEPA: BERT-S on the PVS pick of cxr-rex (pvs-caption, 4 samples per text)",0,scripts/slurm/pvs_scale.sh train cxr-rex pvs-caption 4 (register epoch 29)
+jepa-physics,"domain Platonic JEPA: BERT-S on the PVS pick of physics (pvs-caption, 4 samples per text)",0,scripts/slurm/pvs_scale.sh train physics pvs-caption 4 (register epoch 29)
+jepa-eeg,"domain Platonic JEPA: BERT-S on the PVS pick of eeg (pvs-caption, 4 samples per text)",0,scripts/slurm/pvs_scale.sh train eeg pvs-caption 4 (register epoch 29)
+jepa-wearable,"domain Platonic JEPA: BERT-S on the PVS pick of wearable (pvs-report, 4 samples per text)",0,scripts/slurm/pvs_scale.sh train wearable pvs-report 4 (register epoch 29)
+jepa-lungsound,"domain Platonic JEPA: BERT-S on the PVS pick of lungsound (pvs-imagine, 4 samples per text)",0,scripts/slurm/pvs_scale.sh train lungsound pvs-imagine 4 (register epoch 29)
+jepa-bioacoustics,"domain Platonic JEPA: BERT-S on the PVS pick of bioacoustics (pvs-imagine, 4 samples per text)",0,scripts/slurm/pvs_scale.sh train bioacoustics pvs-imagine 4 (register epoch 29)
+jepa-insectfrog,"domain Platonic JEPA: BERT-S on the PVS pick of insectfrog (pvs-literal, 4 samples per text)",0,scripts/slurm/pvs_scale.sh train insectfrog pvs-literal 4 (register epoch 29)
+dec-rs,aerial decoder: Qwen2.5-3B on the remote-sensing corpus through jepa-remote_sensing,0,scripts/slurm/domain_decoders.sh jepa-remote_sensing dec-rs remote_sensing 200000
+dec3-vqa-platonic,VQAv2 decoder: Qwen3-8B-Base on COCO-caption questions through wiki10m-b-imagine2 (text only),0,sbatch $SLURM_GPU scripts/slurm/qa_decoder.sh data/vqa/textqa-feats-platonic.pt data/vqa/textqa-coco.parquet 125000 2
+oqab-dec-physics,open-QA decoder of simulations: Qwen3-8B-Base on blind questions through jepa-physics (text only),0,sbatch $SLURM_GPU scripts/slurm/openqa_decoder.sh physics jepa-physics 19000 3
+dynqa-dec-slotn3,"one-run dynamics decoder: 13 slots, from oqab-dec-physics (text only)",0,NOISE=3 sbatch $SLURM_GPU scripts/slurm/dynqa_decoder.sh 30000 2 8

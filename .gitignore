@@ -1,0 +1,38 @@
+# Tracked: code, configuration, tests and documentation. Downloads and outputs stay local.
+
+# outputs: runs, checkpoints, the run registry, logs, embeddings, caches, generated views, environments
+/runs/
+/embeddings/
+lightning_logs/
+/figs/
+
+# data/: datasets, the domains' tables and the result tables stay local; each domain's README, configuration and
+# build scripts are tracked
+/data/*
+!/data/domains/
+/data/domains/*/*
+!/data/domains/*/README.md
+!/data/domains/*/anchor.txt
+!/data/domains/*/modality.txt
+!/data/domains/*/prompt.txt
+!/data/domains/*/scripts/
+
+# the paper's sources and build products
+/paper/*.tex
+/paper/*.bib
+/paper/figs/
+/paper/*.aux
+/paper/*.bbl
+/paper/*.blg
+/paper/*.log
+/paper/*.out
+/paper/*.pdf
+
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+.ruff_cache/
