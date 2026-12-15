@@ -105,6 +105,25 @@ jepa.embed(["A dog runs along the beach."])   # [CLS] of the last layer, 64 toke
 The repo is a plain `BertModel` checkpoint, so `transformers.AutoModel` reads it too. `PlatonicJEPA` needs torch
 and transformers (the extra `decoders` or `anchors`).
 
+## Episodic memory
+
+```python
+from platonic_reasoning import EpisodicMemory, PlatonicJEPA, OpenAIChat
+
+jepa = PlatonicJEPA.from_pretrained("galilai-group/platonic-jepa-wiki-bert-l")
+mem = EpisodicMemory(jepa)
+mem.add("Run 1 used dt=0.01 on a 128x128 grid.", timestamp="2026-01-10")
+mem.add("Updated Run 1 to dt=0.005 after stability checks.", timestamp="2026-02-14")
+hits = mem.retrieve("What timestep does Run 1 use?")         # [(MemoryEntry, score), ...], oldest to newest
+mem.ask("What timestep does Run 1 use?", entries=hits, client=OpenAIChat(base_url="http://localhost:8000/v1"))
+mem.save("my_memory")                                        # config.json + embeddings.safetensors
+```
+
+`EpisodicMemory` pairs centered `PlatonicJEPA` (or `PlatonicReasoner`, custom callable, or precomputed) vectors with
+lexical BM25 scoring, chronological ordering (`oldest -> newest`) for state updates, and relevance-gated abstention
+(`retrieve` returns `[]` when nothing passes the threshold). It also works in the base install without torch (using
+precomputed vectors or text-only BM25).
+
 ## Photo search
 
 ```python

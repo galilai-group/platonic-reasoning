@@ -15,12 +15,14 @@ import json
 from pathlib import Path
 
 from .captioner import PlatonicCaptioner, PlatonicDecoder, PlatonicJEPA, load_corpus, load_decoder, load_map
+from .memory import EpisodicMemory, MemoryEntry
 from .reasoner import HF_ROUTER, OpenAIChat, PlatonicReasoner, RidgeMap
 from .anchors import embed
 
 __version__ = "0.1.0"
 __all__ = ["from_pretrained", "kind", "embed", "PlatonicReasoner", "PlatonicCaptioner", "PlatonicDecoder", "PlatonicJEPA",
-           "OpenAIChat", "RidgeMap", "HF_ROUTER", "load_map", "load_corpus", "load_decoder"]  # fmt: skip
+           "EpisodicMemory", "MemoryEntry", "OpenAIChat", "RidgeMap", "HF_ROUTER", "load_map", "load_corpus",
+           "load_decoder"]  # fmt: skip
 KINDS = {"reasoner": PlatonicReasoner, "captioner": PlatonicCaptioner, "decoder": PlatonicDecoder, "jepa": PlatonicJEPA}
 
 
