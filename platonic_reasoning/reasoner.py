@@ -269,11 +269,15 @@ class PlatonicReasoner:
         import torch
 
         tok, net = self._jepa
-        L, out = self.config["text_jepa"]["max_length"], []
+        texts = [texts] if isinstance(texts, str) else list(texts)
+        if not texts:
+            return torch.empty((0, net.config.hidden_size))
+        L, device, out = self.config["text_jepa"]["max_length"], next(net.parameters()).device, []
         with torch.no_grad():
             for i in range(0, len(texts), batch):
-                t = tok(list(texts[i : i + batch]), truncation=True, max_length=L, padding="max_length", return_tensors="pt")
-                out.append(net(**t).last_hidden_state[:, 0])
+                t = tok(texts[i : i + batch], truncation=True, max_length=L, padding="max_length", return_tensors="pt")
+                t = {k: v.to(device) for k, v in t.items()}
+                out.append(net(**t).last_hidden_state[:, 0].cpu())
         return torch.cat(out)
 
     def add_texts(self, texts):

@@ -160,3 +160,41 @@ def test_kind_of_each_layout(tmp_path):
     (tmp_path / "empty").mkdir()
     with pytest.raises(ValueError):
         pr.kind(tmp_path / "empty")
+
+
+def test_jepa_and_reasoner_embed_empty_and_device(tmp_path):
+    import types
+
+    torch = pytest.importorskip("torch")
+
+    class TinyEncoder(torch.nn.Module):
+        def __init__(self, width=4):
+            super().__init__()
+            self.proj = torch.nn.Linear(4, width)
+            self.config = types.SimpleNamespace(hidden_size=width)
+
+        def forward(self, input_ids):
+            assert input_ids.device == self.proj.weight.device
+            h = self.proj(input_ids.float()).unsqueeze(1)
+            return types.SimpleNamespace(last_hidden_state=h)
+
+    def tok(texts, **kw):
+        return {"input_ids": torch.ones((len(texts), 4), dtype=torch.long)}
+
+    jepa = object.__new__(pr.PlatonicJEPA)
+    jepa.max_length, jepa.tok, jepa.net, jepa.mean = 8, tok, TinyEncoder(4), torch.zeros(4)
+    assert tuple(jepa.embed([]).shape) == (0, 4)
+    out = jepa.embed(["hello", "world"], center=True)
+    assert tuple(out.shape) == (2, 4) and out.device.type == "cpu"
+
+    if torch.cuda.is_available():
+        jepa.net = jepa.net.to("cuda")
+        out_gpu = jepa.embed(["hello"], center=True)
+        assert tuple(out_gpu.shape) == (1, 4) and out_gpu.device.type == "cpu"
+
+    folder, _ = _reasoner(tmp_path)
+    r = pr.PlatonicReasoner(folder)
+    r.__dict__["_jepa"] = (tok, TinyEncoder(6))
+    assert tuple(r.embed_texts([]).shape) == (0, 6)
+    out_r = r.embed_texts("single text")
+    assert tuple(out_r.shape) == (1, 6) and out_r.device.type == "cpu"

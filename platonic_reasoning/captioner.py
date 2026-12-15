@@ -215,9 +215,13 @@ class PlatonicJEPA:
         import torch
 
         texts, out = [texts] if isinstance(texts, str) else list(texts), []
+        if not texts:
+            return torch.empty((0, self.net.config.hidden_size))
+        device = next(self.net.parameters()).device
         with torch.no_grad():
             for i in range(0, len(texts), batch):
                 t = self.tok(texts[i : i + batch], truncation=True, max_length=self.max_length, padding="max_length", return_tensors="pt")
-                out.append(self.net(**t).last_hidden_state[:, 0])
+                t = {k: v.to(device) for k, v in t.items()}
+                out.append(self.net(**t).last_hidden_state[:, 0].cpu())
         e = torch.cat(out)
         return e - self.mean if center and self.mean is not None else e
